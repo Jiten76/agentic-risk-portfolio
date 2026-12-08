@@ -1,0 +1,19 @@
+{
+  "note": "cross-build numeric anchor \u2014 B11 compares the shipped pages against this. If numbers deliberately change, re-run scripts/cut_numeric_baseline.py in the SAME commit; a mismatch at verify time means silent drift.",
+  "rac": {
+    "leaf_multiset_sha256": "c43cf1e0a2f3cc03a150d312fe1f5f6510519e2e49544018bd4db35ead04e87b",
+    "leaf_count": 2326
+  },
+  "atg": {
+    "leaf_multiset_sha256": "763d07e504bd226d968dd0eb729b1ecaef4d3a61be264f0ac4d306753cb47e7a",
+    "leaf_count": 96
+  },
+  "hv": {
+    "leaf_multiset_sha256": "60e6e3890bce82730604ecb6026e58f7990e16f50a32f1c599e409644b3daefc",
+    "leaf_count": 1149
+  },
+  "human_anchor": {
+    "rac_residual_p95_usd": 99420000,
+    "register_findings": 25
+  }
+}
