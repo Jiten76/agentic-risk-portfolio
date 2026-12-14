@@ -1,0 +1,1441 @@
+{
+ "spec": "round-15 - GROK round-14 findings #2/#6: interaction matrix for the platform grammar",
+ "run_at": "2026-12-12 - R12b gate-closure build (fontfloor_gate added; its font-shorthand pattern caught a hidden journey act chip at 11px plus the stub generators still emitting 11.5px ribbons - all floored, generators now byte-identical to built stubs): all 154 checks re-run live across 7 pages on the final bytes; per-page minimum rendered font size re-measured, all exactly 13.0px; drop sha256 9cdf61f328b67c458af6b2696fc36371d0c4beb6d39c1f47daf9129da13a6931 verified byte-identical on disk and byte-identical to the R12 drop (the floored chip is hidden at load, no row asserts it); 154/154 pass, zero console errors.",
+ "method": "live browser, real DOM events. Hash routes driven via location.hash + synchronous HashChangeEvent dispatch (async click/select/back paths verified across event-loop boundaries); clicks and keydowns dispatched on the actual elements. Assertions are GEOMETRIC (getBoundingClientRect().height > 0 - element presence and passing data audits prove nothing about interaction), state (body dataset role/node), and content-distinctness (visible-text hashes must differ per node; textContent alone is insufficient - it includes display:none panels). Geometric checks require a sized viewport; a 0\u00d70 pane tab produced one false failure during the run, re-verified at 1280\u00d7800.",
+ "summary": {
+  "pages": 7,
+  "checks": 154,
+  "pass": 154,
+  "fail": 0
+ },
+ "coverage": "landing 10 \u00b7 rac index 48 \u00b7 journey 10 \u00b7 board 12 \u00b7 validation 12 \u00b7 atg index 33 \u00b7 hv index 29 (4 roles \u00d7 4 scenarios, counted from ia.paths) - every live surface, now including every domain/workflow/scenario rail: the rac rail rows assert the VISIBLE reaction (register re-derives, eyebrow names the filter, clear restores, ai_gov routes to its deep-dive node); r43 redirect stubs covered by the build link gate",
+ "catches_fixed_during_run": [
+  {
+   "finding": "read pages parsed #act=N only at load - live hash edits and browser back/forward between chapters were dead",
+   "fix": "hashchange listener added to all three read generators; re-tested green"
+  },
+  {
+   "finding": "atg read generator resolved its projection glob-last; a stray 2026-07 projection from an earlier unpinned mis-build silently swapped the read's data (period + counts)",
+   "fix": "atg pinned to the DEFAULT_AS_OF period, rac pinned to its canonical sealed projection (same footgun class); hv already reads docs/projection.json directly. B10 would also have caught this at bundle time"
+  },
+  {
+   "finding": "the ia map overlay had no Escape binding (close button only)",
+   "fix": "Escape closes the map - shared ia_runtime + rac inline runtime; verified on all three workbenches"
+  }
+ ],
+ "runner": "qa/interaction_matrix_runner.js - the assertion harness itself ships (round-16 external: '88/88 is only as strong as the unshipped harness'). Paste it in the console of any workbench or read at a sized viewport; it re-executes the checks and prints per-check EVIDENCE (states, geometry, text-hash values), so coverage is re-executable, not claimed.",
+ "round18_class_gates": {
+  "added": [
+   "zero-JS-errors during driven interactions",
+   "no-horizontal-overflow at any viewport",
+   "read renders its own projection (period + headline value)",
+   "link integrity as a standing bundle assertion"
+  ],
+  "caught_on_first_run": [
+   "rac keyboard layer: unguarded e.target.matches threw on non-Element targets - guarded class-wide, re-run green",
+   "validation.html: 743px document at a 390px viewport - tables now scroll internally, re-swept green"
+  ],
+  "mobile_sweep_390": {
+   "pages": 8,
+   "fail_then_fixed": 1,
+   "final": "all 8 surfaces scrollWidth == viewport"
+  },
+  "ledger": "qa/DEFECT_CLASS_LEDGER.md - every defect class from 18 rounds vs its standing guard"
+ },
+ "round19_a11y": {
+  "added_gates": [
+   "active pill aria-current=step",
+   "step header aria-live=polite",
+   "map aria-modal + focus enters on open + returns on Escape",
+   "chapter heads aria-expanded/aria-controls in sync",
+   "scrub + tour labeled"
+  ],
+  "caught_during_build": "my own a11y edit referenced an undefined 'show' in rac's inline runtime and killed the spine at boot - the runner caught it on the next sweep; fixed with a boot-safe interactive-open guard"
+ },
+ "round22_decision_graph": "all three round-22 reviewers' P0 (CRO can't go number \u2192 this week's decisions without hunting): closed with the hero-docket-cta edge, machine-held by the new CTA row here, C27.4 (spoken $ must be leaf-backed) and C29.1/C20.5/C8.5 (shipped inline JS must parse - the escape this round's first build actually had).",
+ "rows_by_page": {
+  "landing": [
+   {
+    "check": "landing door-rac hydrates to a $-figure",
+    "pass": true,
+    "evidence": {
+     "text": "$99.4M"
+    }
+   },
+   {
+    "check": "landing door-atg hydrates to a findings count",
+    "pass": true,
+    "evidence": {
+     "text": "14 findings"
+    }
+   },
+   {
+    "check": "landing door-hv hydrates to a detection contrast",
+    "pass": true,
+    "evidence": {
+     "text": "10 \u2192 2 min"
+    }
+   },
+   {
+    "check": "landing inherent companion hydrates",
+    "pass": true,
+    "evidence": {
+     "text": " against $246.3M before controls"
+    }
+   },
+   {
+    "check": "landing pattern count hydrates (computed, not typed)",
+    "pass": true,
+    "evidence": {
+     "text": "The engine prices 14 failure patterns. "
+    }
+   },
+   {
+    "check": "map opens on click with the page list",
+    "pass": true,
+    "evidence": {
+     "links": 7
+    }
+   },
+   {
+    "check": "map closes again",
+    "pass": true,
+    "evidence": {}
+   },
+   {
+    "check": "every door/map anchor carries href + bundle target",
+    "pass": true,
+    "evidence": {
+     "anchors": 15
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "rac": [
+   {
+    "check": "audit\u00b7attack",
+    "pass": true,
+    "evidence": {
+     "state": "audit/attack",
+     "visibleNodes": "attack",
+     "textHash": 2144543664,
+     "headerLen": 344
+    }
+   },
+   {
+    "check": "audit\u00b7register",
+    "pass": true,
+    "evidence": {
+     "state": "audit/register",
+     "visibleNodes": "register",
+     "textHash": 1623482589,
+     "headerLen": 276
+    }
+   },
+   {
+    "check": "audit\u00b7regulation",
+    "pass": true,
+    "evidence": {
+     "state": "audit/regulation",
+     "visibleNodes": "regulation",
+     "textHash": 1886625342,
+     "headerLen": 397
+    }
+   },
+   {
+    "check": "audit\u00b7ai-gov",
+    "pass": true,
+    "evidence": {
+     "state": "audit/ai-gov",
+     "visibleNodes": "ai-gov",
+     "textHash": 161770477,
+     "headerLen": 342
+    }
+   },
+   {
+    "check": "audit\u00b7stake",
+    "pass": true,
+    "evidence": {
+     "state": "audit/stake",
+     "visibleNodes": "stake",
+     "textHash": 1158044644,
+     "headerLen": 378
+    }
+   },
+   {
+    "check": "audit\u00b7docket",
+    "pass": true,
+    "evidence": {
+     "state": "audit/docket",
+     "visibleNodes": "docket",
+     "textHash": 2555199756,
+     "headerLen": 402
+    }
+   },
+   {
+    "check": "audit\u00b7strategy",
+    "pass": true,
+    "evidence": {
+     "state": "audit/strategy",
+     "visibleNodes": "strategy",
+     "textHash": 468565433,
+     "headerLen": 471
+    }
+   },
+   {
+    "check": "audit\u00b7story",
+    "pass": true,
+    "evidence": {
+     "state": "audit/story",
+     "visibleNodes": "story",
+     "textHash": 1628833389,
+     "headerLen": 410
+    }
+   },
+   {
+    "check": "basic\u00b7stake",
+    "pass": true,
+    "evidence": {
+     "state": "basic/stake",
+     "visibleNodes": "stake",
+     "textHash": 1158044644,
+     "headerLen": 355
+    }
+   },
+   {
+    "check": "basic\u00b7register",
+    "pass": true,
+    "evidence": {
+     "state": "basic/register",
+     "visibleNodes": "register",
+     "textHash": 1623482589,
+     "headerLen": 269
+    }
+   },
+   {
+    "check": "basic\u00b7cascade",
+    "pass": true,
+    "evidence": {
+     "state": "basic/cascade",
+     "visibleNodes": "cascade",
+     "textHash": 105983556,
+     "headerLen": 338
+    }
+   },
+   {
+    "check": "basic\u00b7ai-gov",
+    "pass": true,
+    "evidence": {
+     "state": "basic/ai-gov",
+     "visibleNodes": "ai-gov",
+     "textHash": 161770477,
+     "headerLen": 339
+    }
+   },
+   {
+    "check": "basic\u00b7docket",
+    "pass": true,
+    "evidence": {
+     "state": "basic/docket",
+     "visibleNodes": "docket",
+     "textHash": 2555199756,
+     "headerLen": 410
+    }
+   },
+   {
+    "check": "basic\u00b7regulation",
+    "pass": true,
+    "evidence": {
+     "state": "basic/regulation",
+     "visibleNodes": "regulation",
+     "textHash": 1886625342,
+     "headerLen": 406
+    }
+   },
+   {
+    "check": "basic\u00b7attack",
+    "pass": true,
+    "evidence": {
+     "state": "basic/attack",
+     "visibleNodes": "attack",
+     "textHash": 2144543664,
+     "headerLen": 365
+    }
+   },
+   {
+    "check": "basic\u00b7strategy",
+    "pass": true,
+    "evidence": {
+     "state": "basic/strategy",
+     "visibleNodes": "strategy",
+     "textHash": 468565433,
+     "headerLen": 467
+    }
+   },
+   {
+    "check": "basic\u00b7story",
+    "pass": true,
+    "evidence": {
+     "state": "basic/story",
+     "visibleNodes": "story",
+     "textHash": 1628833389,
+     "headerLen": 410
+    }
+   },
+   {
+    "check": "engineering\u00b7register",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/register",
+     "visibleNodes": "register",
+     "textHash": 1623482589,
+     "headerLen": 253
+    }
+   },
+   {
+    "check": "engineering\u00b7cascade",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/cascade",
+     "visibleNodes": "cascade",
+     "textHash": 105983556,
+     "headerLen": 343
+    }
+   },
+   {
+    "check": "engineering\u00b7docket",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/docket",
+     "visibleNodes": "docket",
+     "textHash": 2555199756,
+     "headerLen": 404
+    }
+   },
+   {
+    "check": "engineering\u00b7stake",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/stake",
+     "visibleNodes": "stake",
+     "textHash": 1158044644,
+     "headerLen": 378
+    }
+   },
+   {
+    "check": "engineering\u00b7ai-gov",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/ai-gov",
+     "visibleNodes": "ai-gov",
+     "textHash": 161770477,
+     "headerLen": 337
+    }
+   },
+   {
+    "check": "engineering\u00b7attack",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/attack",
+     "visibleNodes": "attack",
+     "textHash": 2144543664,
+     "headerLen": 359
+    }
+   },
+   {
+    "check": "engineering\u00b7strategy",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/strategy",
+     "visibleNodes": "strategy",
+     "textHash": 468565433,
+     "headerLen": 467
+    }
+   },
+   {
+    "check": "engineering\u00b7story",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/story",
+     "visibleNodes": "story",
+     "textHash": 1628833389,
+     "headerLen": 410
+    }
+   },
+   {
+    "check": "leadership\u00b7stake",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/stake",
+     "visibleNodes": "stake",
+     "textHash": 1158044644,
+     "headerLen": 363
+    }
+   },
+   {
+    "check": "leadership\u00b7docket",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/docket",
+     "visibleNodes": "docket",
+     "textHash": 2555199756,
+     "headerLen": 411
+    }
+   },
+   {
+    "check": "leadership\u00b7regulation",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/regulation",
+     "visibleNodes": "regulation",
+     "textHash": 1886625342,
+     "headerLen": 402
+    }
+   },
+   {
+    "check": "leadership\u00b7register",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/register",
+     "visibleNodes": "register",
+     "textHash": 1623482589,
+     "headerLen": 276
+    }
+   },
+   {
+    "check": "leadership\u00b7attack",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/attack",
+     "visibleNodes": "attack",
+     "textHash": 2144543664,
+     "headerLen": 356
+    }
+   },
+   {
+    "check": "leadership\u00b7strategy",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/strategy",
+     "visibleNodes": "strategy",
+     "textHash": 468565433,
+     "headerLen": 467
+    }
+   },
+   {
+    "check": "leadership\u00b7story",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/story",
+     "visibleNodes": "story",
+     "textHash": 1628833389,
+     "headerLen": 410
+    }
+   },
+   {
+    "check": "role tiering: leadership hides operator chrome, engineering keeps it",
+    "pass": true,
+    "evidence": {
+     "leadership": {
+      "kbd": 0,
+      "verb": 0,
+      "rail": 0
+     },
+     "engineering": {
+      "kbd": 33.84375,
+      "verb": 29,
+      "rail": 72.84375
+     },
+     "vacuous": false
+    }
+   },
+   {
+    "check": "leadership CTA: visible with $ under leadership, click routes to docket, hidden for engineering",
+    "pass": true,
+    "evidence": {
+     "leadershipH": true,
+     "dollar": true,
+     "landedOn": "docket",
+     "engineeringH": 0
+    }
+   },
+   {
+    "check": "applicability filter: style-mapped row + its $ render by DEFAULT, hide under binding-only, return on toggle",
+    "pass": true,
+    "evidence": {
+     "styleRow": "occ_12cfr30_app_d",
+     "dollar": "$91.9M",
+     "defShowsAll": true,
+     "filteredHides": true,
+     "restored": true
+    }
+   },
+   {
+    "check": "perimeter selector: every profile renders ITS in-perimeter $ AND the headline re-derives with the state",
+    "pass": true,
+    "evidence": {
+     "fintech_mtl": {
+      "expect": "$91.2M",
+      "rendered": true,
+      "headlineStateAware": true
+     },
+     "us_broker_dealer": {
+      "expect": "$83.7M",
+      "rendered": true,
+      "headlineStateAware": true
+     },
+     "national_bank": {
+      "expect": "$91.9M",
+      "rendered": true,
+      "headlineStateAware": true
+     },
+     "eu_emi": {
+      "expect": "$91.2M",
+      "rendered": true,
+      "headlineStateAware": true
+     }
+    }
+   },
+   {
+    "check": "domain rail: payments \u2192 register re-derives to its own rows, the eyebrow names the filter, the table panel is ON SCREEN, and the panel holds ONE scope (rollup filtered, aggregate labeled portfolio-wide)",
+    "pass": true,
+    "evidence": {
+     "rows": 11,
+     "expected": 11,
+     "onScreen": true,
+     "eyebrow": "register \u00b7 payments \u00b7 11 of 25 findings - filtered to one domain \u2715 clear filter"
+    }
+   },
+   {
+    "check": "domain rail: green domain custody \u2192 ONE visible coverage row, eyebrow says 0 findings filtered",
+    "pass": true,
+    "evidence": {
+     "rows": 1,
+     "onScreen": true,
+     "eyebrow": "register \u00b7 custody \u00b7 0 of 25 findings - filtered to one domain \u2715 clear filter"
+    }
+   },
+   {
+    "check": "domain rail: a VISIBLE \u2715 clear filter restores the portfolio register and its header",
+    "pass": true,
+    "evidence": {
+     "clearVisible": true,
+     "rows": 27,
+     "allRows": 27,
+     "eyebrow": "Period 2026-Q3 \u00b7 25 findings \u00b7 5 domains"
+    }
+   },
+   {
+    "check": "domain rail: ai_gov keeps its promise - routes to the ai-gov deep-dive node and its panel is ON SCREEN",
+    "pass": true,
+    "evidence": {
+     "landed": "ai-gov",
+     "panelH": 569
+    }
+   },
+   {
+    "check": "role switch preserves the current node when it exists on the new path",
+    "pass": true,
+    "evidence": {
+     "sharedNode": "stake",
+     "landed": "engineering/stake"
+    }
+   },
+   {
+    "check": "map open \u2192 Escape close",
+    "pass": true,
+    "evidence": {
+     "openedHeight": true
+    }
+   },
+   {
+    "check": "spine carries \u219e the read link to the story chapter",
+    "pass": true,
+    "evidence": {
+     "href": "#role=engineering&node=story"
+    }
+   },
+   {
+    "check": "a11y: active spine pill carries aria-current=step",
+    "pass": true,
+    "evidence": {
+     "pill": "stake"
+    }
+   },
+   {
+    "check": "a11y: step header is a polite live region",
+    "pass": true,
+    "evidence": {
+     "ariaLive": "polite"
+    }
+   },
+   {
+    "check": "a11y: map is aria-modal dialog; focus enters on open and returns on Escape",
+    "pass": true,
+    "evidence": {
+     "modal": true,
+     "focusIn": true,
+     "focusBack": true
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "journey": [
+   {
+    "check": "chapter click \u2192 1",
+    "pass": true,
+    "evidence": {
+     "open": "1"
+    }
+   },
+   {
+    "check": "key 1 opens chapter 1",
+    "pass": true,
+    "evidence": {
+     "open": "1"
+    }
+   },
+   {
+    "check": "#act=1 live hash \u2192 chapter 1",
+    "pass": true,
+    "evidence": {
+     "open": "1"
+    }
+   },
+   {
+    "check": "a canvas device is initialized",
+    "pass": true,
+    "evidence": {
+     "canvasWidth": 1042
+    }
+   },
+   {
+    "check": "masthead carries a navigation link",
+    "pass": true,
+    "evidence": {
+     "href": "index.html#role=leadership"
+    }
+   },
+   {
+    "check": "a11y: chapter heads carry aria-expanded/aria-controls in sync",
+    "pass": true,
+    "evidence": {}
+   },
+   {
+    "check": "read renders its own projection: period in title",
+    "pass": true,
+    "evidence": {
+     "period": "2026-Q3",
+     "title": "risk-as-code-agent \u00b7 2026-Q3 \u00b7 the journey"
+    }
+   },
+   {
+    "check": "read renders its own projection: headline value in page",
+    "pass": true,
+    "evidence": {
+     "probe": "$99.4M"
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "board": [
+   {
+    "check": "chapter click \u2192 3",
+    "pass": true,
+    "evidence": {
+     "open": "001"
+    }
+   },
+   {
+    "check": "chapter click \u2192 2",
+    "pass": true,
+    "evidence": {
+     "open": "010"
+    }
+   },
+   {
+    "check": "chapter click \u2192 1",
+    "pass": true,
+    "evidence": {
+     "open": "100"
+    }
+   },
+   {
+    "check": "key 2 opens chapter 2",
+    "pass": true,
+    "evidence": {
+     "open": "010"
+    }
+   },
+   {
+    "check": "#act=3 live hash \u2192 chapter 3",
+    "pass": true,
+    "evidence": {
+     "open": "001"
+    }
+   },
+   {
+    "check": "chapter device present (no canvas by design - CSS device)",
+    "pass": true,
+    "evidence": {
+     "vacuousCanvas": true
+    }
+   },
+   {
+    "check": "masthead carries a navigation link",
+    "pass": true,
+    "evidence": {
+     "href": "index.html#role=leadership"
+    }
+   },
+   {
+    "check": "a11y: chapter heads carry aria-expanded/aria-controls in sync",
+    "pass": true,
+    "evidence": {}
+   },
+   {
+    "check": "read renders its own projection: period in title",
+    "pass": true,
+    "evidence": {
+     "period": "2026-Q3",
+     "title": "risk-as-code-agent \u00b7 2026-Q3 \u00b7 board risk brief"
+    }
+   },
+   {
+    "check": "read renders its own projection: headline value in page",
+    "pass": true,
+    "evidence": {
+     "probe": "$99.4M"
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "validation": [
+   {
+    "check": "chapter click \u2192 3",
+    "pass": true,
+    "evidence": {
+     "open": "001"
+    }
+   },
+   {
+    "check": "chapter click \u2192 2",
+    "pass": true,
+    "evidence": {
+     "open": "010"
+    }
+   },
+   {
+    "check": "chapter click \u2192 1",
+    "pass": true,
+    "evidence": {
+     "open": "100"
+    }
+   },
+   {
+    "check": "key 2 opens chapter 2",
+    "pass": true,
+    "evidence": {
+     "open": "010"
+    }
+   },
+   {
+    "check": "#act=3 live hash \u2192 chapter 3",
+    "pass": true,
+    "evidence": {
+     "open": "001"
+    }
+   },
+   {
+    "check": "chapter device present (no canvas by design - CSS device)",
+    "pass": true,
+    "evidence": {
+     "vacuousCanvas": true
+    }
+   },
+   {
+    "check": "masthead carries a navigation link",
+    "pass": true,
+    "evidence": {
+     "href": "index.html#role=audit"
+    }
+   },
+   {
+    "check": "a11y: chapter heads carry aria-expanded/aria-controls in sync",
+    "pass": true,
+    "evidence": {}
+   },
+   {
+    "check": "read renders its own projection: period in title",
+    "pass": true,
+    "evidence": {
+     "period": "2026-Q3",
+     "title": "risk-as-code-agent \u00b7 2026-Q3 \u00b7 model validation package"
+    }
+   },
+   {
+    "check": "read renders its own projection: headline value in page",
+    "pass": true,
+    "evidence": {
+     "probe": "$99.4M"
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "atg": [
+   {
+    "check": "audit\u00b7attest",
+    "pass": true,
+    "evidence": {
+     "state": "audit/attest",
+     "visibleNodes": "attest",
+     "textHash": 1429878140,
+     "headerLen": 268
+    }
+   },
+   {
+    "check": "audit\u00b7lineage",
+    "pass": true,
+    "evidence": {
+     "state": "audit/lineage",
+     "visibleNodes": "lineage",
+     "textHash": 2971044527,
+     "headerLen": 300
+    }
+   },
+   {
+    "check": "audit\u00b7trail",
+    "pass": true,
+    "evidence": {
+     "state": "audit/trail",
+     "visibleNodes": "trail",
+     "textHash": 4275368102,
+     "headerLen": 201
+    }
+   },
+   {
+    "check": "audit\u00b7exposure",
+    "pass": true,
+    "evidence": {
+     "state": "audit/exposure",
+     "visibleNodes": "exposure",
+     "textHash": 3940756239,
+     "headerLen": 225
+    }
+   },
+   {
+    "check": "audit\u00b7verbs",
+    "pass": true,
+    "evidence": {
+     "state": "audit/verbs",
+     "visibleNodes": "verbs",
+     "textHash": 811842388,
+     "headerLen": 181
+    }
+   },
+   {
+    "check": "basic\u00b7trail",
+    "pass": true,
+    "evidence": {
+     "state": "basic/trail",
+     "visibleNodes": "trail",
+     "textHash": 4275368102,
+     "headerLen": 183
+    }
+   },
+   {
+    "check": "basic\u00b7lineage",
+    "pass": true,
+    "evidence": {
+     "state": "basic/lineage",
+     "visibleNodes": "lineage",
+     "textHash": 2971044527,
+     "headerLen": 308
+    }
+   },
+   {
+    "check": "basic\u00b7exposure",
+    "pass": true,
+    "evidence": {
+     "state": "basic/exposure",
+     "visibleNodes": "exposure",
+     "textHash": 3940756239,
+     "headerLen": 229
+    }
+   },
+   {
+    "check": "basic\u00b7verbs",
+    "pass": true,
+    "evidence": {
+     "state": "basic/verbs",
+     "visibleNodes": "verbs",
+     "textHash": 811842388,
+     "headerLen": 191
+    }
+   },
+   {
+    "check": "basic\u00b7attest",
+    "pass": true,
+    "evidence": {
+     "state": "basic/attest",
+     "visibleNodes": "attest",
+     "textHash": 1429878140,
+     "headerLen": 263
+    }
+   },
+   {
+    "check": "engineering\u00b7trail",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/trail",
+     "visibleNodes": "trail",
+     "textHash": 4275368102,
+     "headerLen": 183
+    }
+   },
+   {
+    "check": "engineering\u00b7lineage",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/lineage",
+     "visibleNodes": "lineage",
+     "textHash": 2971044527,
+     "headerLen": 301
+    }
+   },
+   {
+    "check": "engineering\u00b7verbs",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/verbs",
+     "visibleNodes": "verbs",
+     "textHash": 811842388,
+     "headerLen": 197
+    }
+   },
+   {
+    "check": "engineering\u00b7exposure",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/exposure",
+     "visibleNodes": "exposure",
+     "textHash": 3940756239,
+     "headerLen": 223
+    }
+   },
+   {
+    "check": "engineering\u00b7attest",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/attest",
+     "visibleNodes": "attest",
+     "textHash": 1429878140,
+     "headerLen": 270
+    }
+   },
+   {
+    "check": "leadership\u00b7exposure",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/exposure",
+     "visibleNodes": "exposure",
+     "textHash": 3940756239,
+     "headerLen": 213
+    }
+   },
+   {
+    "check": "leadership\u00b7verbs",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/verbs",
+     "visibleNodes": "verbs",
+     "textHash": 811842388,
+     "headerLen": 193
+    }
+   },
+   {
+    "check": "leadership\u00b7trail",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/trail",
+     "visibleNodes": "trail",
+     "textHash": 4275368102,
+     "headerLen": 188
+    }
+   },
+   {
+    "check": "leadership\u00b7attest",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/attest",
+     "visibleNodes": "attest",
+     "textHash": 1429878140,
+     "headerLen": 280
+    }
+   },
+   {
+    "check": "leadership\u00b7lineage",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/lineage",
+     "visibleNodes": "lineage",
+     "textHash": 2971044527,
+     "headerLen": 288
+    }
+   },
+   {
+    "check": "role tiering: leadership hides operator chrome, engineering keeps it",
+    "pass": true,
+    "evidence": {
+     "leadership": {
+      "kbd": null,
+      "verb": 0,
+      "rail": 0
+     },
+     "engineering": {
+      "kbd": null,
+      "verb": 0,
+      "rail": 84.6875
+     },
+     "vacuous": false
+    }
+   },
+   {
+    "check": "leadership CTA (no .lead-cta by design on this app)",
+    "pass": true,
+    "evidence": {
+     "vacuousCta": true
+    }
+   },
+   {
+    "check": "applicability filter (no reg filter on this app by design)",
+    "pass": true,
+    "evidence": {
+     "vacuousRegFilter": true
+    }
+   },
+   {
+    "check": "perimeter selector (no perimeter selector on this app by design)",
+    "pass": true,
+    "evidence": {
+     "vacuousPerimeter": true
+    }
+   },
+   {
+    "check": "rail: selecting WF-BCE08C changes the visible surface",
+    "pass": true,
+    "evidence": {
+     "from": "all",
+     "to": "WF-BCE08C"
+    }
+   },
+   {
+    "check": "role switch preserves the current node when it exists on the new path",
+    "pass": true,
+    "evidence": {
+     "sharedNode": "exposure",
+     "landed": "engineering/exposure"
+    }
+   },
+   {
+    "check": "map open \u2192 Escape close",
+    "pass": true,
+    "evidence": {
+     "openedHeight": true
+    }
+   },
+   {
+    "check": "spine read link (no story chapter on this app by r43 design)",
+    "pass": true,
+    "evidence": {
+     "vacuousStory": true
+    }
+   },
+   {
+    "check": "a11y: active spine pill carries aria-current=step",
+    "pass": true,
+    "evidence": {
+     "pill": "exposure"
+    }
+   },
+   {
+    "check": "a11y: step header is a polite live region",
+    "pass": true,
+    "evidence": {
+     "ariaLive": "polite"
+    }
+   },
+   {
+    "check": "a11y: map is aria-modal dialog; focus enters on open and returns on Escape",
+    "pass": true,
+    "evidence": {
+     "modal": true,
+     "focusIn": true,
+     "focusBack": true
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 589,
+     "viewport": 589
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ],
+  "hv": [
+   {
+    "check": "audit\u00b7velocity_surge",
+    "pass": true,
+    "evidence": {
+     "state": "audit/velocity_surge",
+     "visibleNodes": "scenario-mode",
+     "textHash": 2919466690,
+     "headerLen": 252
+    }
+   },
+   {
+    "check": "audit\u00b7kafka_lag_storm",
+    "pass": true,
+    "evidence": {
+     "state": "audit/kafka_lag_storm",
+     "visibleNodes": "scenario-mode",
+     "textHash": 3021293940,
+     "headerLen": 276
+    }
+   },
+   {
+    "check": "audit\u00b7deployment_cascade",
+    "pass": true,
+    "evidence": {
+     "state": "audit/deployment_cascade",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1518793243,
+     "headerLen": 248
+    }
+   },
+   {
+    "check": "audit\u00b7identity_outage",
+    "pass": true,
+    "evidence": {
+     "state": "audit/identity_outage",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1862700183,
+     "headerLen": 225
+    }
+   },
+   {
+    "check": "basic\u00b7kafka_lag_storm",
+    "pass": true,
+    "evidence": {
+     "state": "basic/kafka_lag_storm",
+     "visibleNodes": "scenario-mode",
+     "textHash": 3021293940,
+     "headerLen": 223
+    }
+   },
+   {
+    "check": "basic\u00b7deployment_cascade",
+    "pass": true,
+    "evidence": {
+     "state": "basic/deployment_cascade",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1518793243,
+     "headerLen": 277
+    }
+   },
+   {
+    "check": "basic\u00b7velocity_surge",
+    "pass": true,
+    "evidence": {
+     "state": "basic/velocity_surge",
+     "visibleNodes": "scenario-mode",
+     "textHash": 2919466690,
+     "headerLen": 278
+    }
+   },
+   {
+    "check": "basic\u00b7identity_outage",
+    "pass": true,
+    "evidence": {
+     "state": "basic/identity_outage",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1862700183,
+     "headerLen": 254
+    }
+   },
+   {
+    "check": "engineering\u00b7kafka_lag_storm",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/kafka_lag_storm",
+     "visibleNodes": "scenario-mode",
+     "textHash": 3021293940,
+     "headerLen": 223
+    }
+   },
+   {
+    "check": "engineering\u00b7deployment_cascade",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/deployment_cascade",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1518793243,
+     "headerLen": 277
+    }
+   },
+   {
+    "check": "engineering\u00b7velocity_surge",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/velocity_surge",
+     "visibleNodes": "scenario-mode",
+     "textHash": 2919466690,
+     "headerLen": 278
+    }
+   },
+   {
+    "check": "engineering\u00b7identity_outage",
+    "pass": true,
+    "evidence": {
+     "state": "engineering/identity_outage",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1862700183,
+     "headerLen": 254
+    }
+   },
+   {
+    "check": "leadership\u00b7kafka_lag_storm",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/kafka_lag_storm",
+     "visibleNodes": "scenario-mode",
+     "textHash": 3021293940,
+     "headerLen": 223
+    }
+   },
+   {
+    "check": "leadership\u00b7deployment_cascade",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/deployment_cascade",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1518793243,
+     "headerLen": 277
+    }
+   },
+   {
+    "check": "leadership\u00b7velocity_surge",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/velocity_surge",
+     "visibleNodes": "scenario-mode",
+     "textHash": 2919466690,
+     "headerLen": 278
+    }
+   },
+   {
+    "check": "leadership\u00b7identity_outage",
+    "pass": true,
+    "evidence": {
+     "state": "leadership/identity_outage",
+     "visibleNodes": "scenario-mode",
+     "textHash": 1862700183,
+     "headerLen": 254
+    }
+   },
+   {
+    "check": "role tiering: leadership hides operator chrome, engineering keeps it",
+    "pass": true,
+    "evidence": {
+     "leadership": {
+      "kbd": null,
+      "verb": null,
+      "rail": 0
+     },
+     "engineering": {
+      "kbd": null,
+      "verb": null,
+      "rail": 0
+     },
+     "vacuous": true
+    }
+   },
+   {
+    "check": "leadership CTA (no .lead-cta by design on this app)",
+    "pass": true,
+    "evidence": {
+     "vacuousCta": true
+    }
+   },
+   {
+    "check": "applicability filter (no reg filter on this app by design)",
+    "pass": true,
+    "evidence": {
+     "vacuousRegFilter": true
+    }
+   },
+   {
+    "check": "perimeter selector (no perimeter selector on this app by design)",
+    "pass": true,
+    "evidence": {
+     "vacuousPerimeter": true
+    }
+   },
+   {
+    "check": "rail: selecting deployment_cascade changes the visible surface",
+    "pass": true,
+    "evidence": {
+     "from": "kafka_lag_storm",
+     "to": "deployment_cascade"
+    }
+   },
+   {
+    "check": "role switch preserves the current node when it exists on the new path",
+    "pass": true,
+    "evidence": {
+     "sharedNode": "kafka_lag_storm",
+     "landed": "engineering/kafka_lag_storm"
+    }
+   },
+   {
+    "check": "map open \u2192 Escape close",
+    "pass": true,
+    "evidence": {
+     "openedHeight": true
+    }
+   },
+   {
+    "check": "spine read link (no story chapter on this app by r43 design)",
+    "pass": true,
+    "evidence": {
+     "vacuousStory": true
+    }
+   },
+   {
+    "check": "a11y: active spine pill carries aria-current=step",
+    "pass": true,
+    "evidence": {
+     "pill": "kafka_lag_storm"
+    }
+   },
+   {
+    "check": "a11y: step header is a polite live region",
+    "pass": true,
+    "evidence": {
+     "ariaLive": "polite"
+    }
+   },
+   {
+    "check": "a11y: map is aria-modal dialog; focus enters on open and returns on Escape",
+    "pass": true,
+    "evidence": {
+     "modal": true,
+     "focusIn": true,
+     "focusBack": true
+    }
+   },
+   {
+    "check": "no horizontal document overflow at this viewport",
+    "pass": true,
+    "evidence": {
+     "scrollWidth": 585,
+     "viewport": 585
+    }
+   },
+   {
+    "check": "zero JS errors during the driven run",
+    "pass": true,
+    "evidence": {
+     "errors": []
+    }
+   }
+  ]
+ },
+ "min_rendered_font_px": {
+  "landing": 13,
+  "rac": 13,
+  "journey": 13,
+  "board": 13,
+  "validation": 13,
+  "atg": 13,
+  "hv": 13
+ }
+}

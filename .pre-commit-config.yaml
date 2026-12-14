@@ -1,0 +1,19 @@
+# Pre-commit hooks for agentic-risk-portfolio.
+#
+# The number gate (credibility audit 2026-12-09, finding B1 / D4) is the
+# load-bearing one: it verifies every headline number in the prose
+# (README.md, PORTFOLIO_REVIEW_BRIEF.md, PORTFOLIO_INDEX.html) still matches the
+# sealed projection the site renders from, so a hand-typed figure can never
+# drift from the seal again. It is stdlib-only and also runs in CI
+# (.github/workflows/number-gate.yml).
+#
+# Install:  pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: number-gate
+        name: prose-vs-seal number gate (B1)
+        entry: python3 scripts/number_gate.py
+        language: system
+        pass_filenames: false
+        always_run: true

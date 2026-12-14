@@ -1,0 +1,74 @@
+{
+  "note": "machine-written by scripts/cut_trust_board.py - every count below is the RESULT of executing the named gate, never typed. Re-run after rebuilds.",
+  "audits": {
+    "rac": {
+      "pass": 129,
+      "fail": 0,
+      "total": 129
+    },
+    "atg": {
+      "pass": 76,
+      "fail": 0,
+      "total": 76
+    },
+    "hv": {
+      "pass": 35,
+      "fail": 0,
+      "total": 35
+    }
+  },
+  "verify_bundle": {
+    "pass": 26,
+    "fail": 0,
+    "total": 26
+  },
+  "classic_additive_leaves": {
+    "atg": 6
+  },
+  "gate_falsification": {
+    "caught": 7,
+    "trials": 7,
+    "note": "planted defects (zeroed gamma, stale note, broken attribution sum, out-of-range share, inflated chooser benefit, invented chooser owner) must FAIL their gate; clean run must PASS"
+  },
+  "emdash_gate": {
+    "pass": 179,
+    "fail": 0,
+    "total": 179,
+    "scope": "11 shipped pages + non-archive source tree, literal and escape-encoded; archives and hashed chain logs exempt"
+  },
+  "fontfloor_gate": {
+    "pass": 136,
+    "fail": 0,
+    "total": 136,
+    "scope": "11 shipped pages + non-archive style-bearing source tree, 13px floor across four declaration forms; archives and hashed chain logs exempt"
+  },
+  "interactions": {
+    "pages": 7,
+    "checks": 154,
+    "pass": 154,
+    "fail": 0
+  },
+  "conservation": {
+    "rac": {
+      "verdict": "PASS",
+      "run_at": "2026-12-11"
+    },
+    "atg": {
+      "verdict": "PASS",
+      "run_at": "2026-12-08"
+    },
+    "hv": {
+      "verdict": "PASS",
+      "run_at": "2026-12-08"
+    }
+  },
+  "numeric_baseline": {
+    "rac": 2332,
+    "atg": 96,
+    "hv": 1149
+  },
+  "defect_classes": {
+    "total": 21,
+    "machine_gated": 19
+  }
+}

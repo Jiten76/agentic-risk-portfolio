@@ -1,0 +1,20 @@
+# Prose-vs-seal number gate (credibility audit 2026-12-09, finding B1 / D4).
+# Every load-bearing headline number in README.md, PORTFOLIO_REVIEW_BRIEF.md and
+# PORTFOLIO_INDEX.html must match the sealed projection the site renders from.
+# Drift ⇒ this job fails, before the pages deploy can run. Stdlib-only.
+name: number-gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: prose-vs-seal number gate
+        run: python3 scripts/number_gate.py -v
